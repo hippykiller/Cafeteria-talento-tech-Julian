@@ -120,19 +120,19 @@
 
       <div class="resenas-grid">
         <article class="resena-card">
-          <div class="resena-stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
           <p>"El mejor espresso de la zona. Compré el Blend Origen para preparar en casa y la calidad del grano se nota desde la molienda."</p>
           <footer>— Martín S. <small>Cliente Frecuente</small></footer>
         </article>
 
         <article class="resena-card">
-          <div class="resena-stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
           <p>"La atención en la cafetería es increíble y la calidad del Matcha no tiene comparación. La web para pedir es rapidísima."</p>
           <footer>— Lucía M. <small>Compradora Online</small></footer>
         </article>
 
         <article class="resena-card">
-          <div class="resena-stars" aria-label="Calificación de 5 estrellas">★★★★★</div>
+          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
           <p>"Excelente interfaz para pedir mis granos semanales. El empaque llega impecable y súper fresco."</p>
           <footer>— Javier G. <small>Suscripción Café</small></footer>
         </article>
@@ -207,6 +207,10 @@
     </div>
   </footer>
 
+  <!-- Datos del sitio (ETAPA 1). El script inline de abajo se migra a js/main.js en la etapa siguiente -->
+  <script defer src="js/productos.js"></script>
+  <script defer src="js/resenas.js"></script>
+
   <script>
     const btnMenu = document.querySelector('.btn-menu');
     const menuList = document.querySelector('.menu-list');
@@ -215,6 +219,14 @@
       const isOpen = menuList.classList.toggle('open');
       btnMenu.setAttribute('aria-expanded', isOpen);
       btnMenu.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    });
+
+    // Al tocar un enlace con el menú móvil abierto, se cierra reutilizando el handler de arriba.
+    // Sin esto, el menú abierto (alto ~300px) tapa la sección a la que se acaba de navegar.
+    menuList.addEventListener('click', (evento) => {
+      if (evento.target.closest('a') && menuList.classList.contains('open')) {
+        btnMenu.click();
+      }
     });
   </script>
 </body>
