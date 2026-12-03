@@ -55,51 +55,8 @@
         <p>Listos para disfrutar en nuestro local o recibir en tu hogar.</p>
       </div>
 
-      <div class="productos-flex">
-        <article class="card-producto" data-id="1" data-price="4500">
-          <div class="card-imagen-wrapper">
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=500&q=80" alt="Taza de café espresso humeante sobre mesa de madera" width="300" height="200" loading="lazy">
-            <span class="badge-tag">Top Ventas</span>
-          </div>
-          <div class="card-content">
-            <h3>Espresso Origen</h3>
-            <p>Blend intenso con notas a chocolate amargo, caramelo y avellanas tostadas. Ideal para comenzar la mañana.</p>
-            <div class="card-footer-action">
-              <span class="precio">$4.500</span>
-              <button type="button" class="btn-primario">Agregar al carrito</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-producto" data-id="2" data-price="5200">
-          <div class="card-imagen-wrapper">
-            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&q=80" alt="Arte latte en una taza de café cappuccino" width="300" height="200" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3>Latte Suave</h3>
-            <p>Granos de tueste medio balanceados a la perfección para bebidas con leche. Acidez baja y dulzor natural.</p>
-            <div class="card-footer-action">
-              <span class="precio">$5.200</span>
-              <button type="button" class="btn-primario">Agregar al carrito</button>
-            </div>
-          </div>
-        </article>
-
-        <article class="card-producto" data-id="3" data-price="7800">
-          <div class="card-imagen-wrapper">
-            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=500&q=80" alt="Taza de matcha latte color verde vibrante" width="300" height="200" loading="lazy">
-            <span class="badge-tag ceremonial">Ceremonial</span>
-          </div>
-          <div class="card-content">
-            <h3>Matcha Premium</h3>
-            <p>Té verde japonés 100% puro de grado ceremonial. Antioxidante, revitalizante y de perfil herbal auténtico.</p>
-            <div class="card-footer-action">
-              <span class="precio">$7.800</span>
-              <button type="button" class="btn-primario">Agregar al carrito</button>
-            </div>
-          </div>
-        </article>
-      </div>
+      <!-- Las tarjetas se generan con JavaScript (js/pagina-inicio.js) desde App.productos -->
+      <div id="productos-destacados" class="productos-flex"></div>
     </section>
 
     <section id="experiencia" class="seccion-experiencia">
@@ -118,25 +75,8 @@
         <p>Comentarios reales de amantes del café que confían en nosotros.</p>
       </div>
 
-      <div class="resenas-grid">
-        <article class="resena-card">
-          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
-          <p>"El mejor espresso de la zona. Compré el Blend Origen para preparar en casa y la calidad del grano se nota desde la molienda."</p>
-          <footer>— Martín S. <small>Cliente Frecuente</small></footer>
-        </article>
-
-        <article class="resena-card">
-          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
-          <p>"La atención en la cafetería es increíble y la calidad del Matcha no tiene comparación. La web para pedir es rapidísima."</p>
-          <footer>— Lucía M. <small>Compradora Online</small></footer>
-        </article>
-
-        <article class="resena-card">
-          <div class="resena-stars" role="img" aria-label="Calificación de 5 estrellas">★★★★★</div>
-          <p>"Excelente interfaz para pedir mis granos semanales. El empaque llega impecable y súper fresco."</p>
-          <footer>— Javier G. <small>Suscripción Café</small></footer>
-        </article>
-      </div>
+      <!-- Las reseñas se generan con JavaScript (js/pagina-inicio.js) desde App.resenas -->
+      <div id="resenas-contenedor" class="resenas-grid"></div>
     </section>
 
     <section id="contacto" class="seccion-contacto">
@@ -207,27 +147,19 @@
     </div>
   </footer>
 
-  <!-- Datos del sitio (ETAPA 1). El script inline de abajo se migra a js/main.js en la etapa siguiente -->
+  <!--
+    Scripts clásicos con defer: se descargan en paralelo pero se EJECUTAN en este orden,
+    después de leer todo el HTML. Cada uno solo puede usar lo que está cargado arriba.
+      1. productos.js     -> datos del catálogo      (App.productos)
+      2. resenas.js       -> datos de reseñas        (App.resenas)
+      3. componentes.js   -> arma tarjetas del DOM   (App.componentes)
+      4. main.js          -> comportamiento común (menú)
+      5. pagina-inicio.js -> dibuja esta página
+  -->
   <script defer src="js/productos.js"></script>
   <script defer src="js/resenas.js"></script>
-
-  <script>
-    const btnMenu = document.querySelector('.btn-menu');
-    const menuList = document.querySelector('.menu-list');
-
-    btnMenu.addEventListener('click', () => {
-      const isOpen = menuList.classList.toggle('open');
-      btnMenu.setAttribute('aria-expanded', isOpen);
-      btnMenu.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
-    });
-
-    // Al tocar un enlace con el menú móvil abierto, se cierra reutilizando el handler de arriba.
-    // Sin esto, el menú abierto (alto ~300px) tapa la sección a la que se acaba de navegar.
-    menuList.addEventListener('click', (evento) => {
-      if (evento.target.closest('a') && menuList.classList.contains('open')) {
-        btnMenu.click();
-      }
-    });
-  </script>
+  <script defer src="js/componentes.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pagina-inicio.js"></script>
 </body>
 </html>
