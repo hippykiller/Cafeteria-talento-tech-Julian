@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Revisá los productos de tu carrito en Grano & Aroma, modificá cantidades y confirmá tu pedido de demostración.">
+  <title>Carrito | Grano & Aroma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/estilos.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="header-pagina">
+    <h1>Tu Carrito</h1>
+    <p>Revisá tu pedido antes de confirmar</p>
+  </header>
+
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">G&A</a>
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+      <ul id="menu-principal" class="menu-list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="index.html#experiencia">Experiencia</a></li>
+        <li><a href="index.html#resenas">Reseñas</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="carrito.html" id="enlace-carrito" aria-label="Carrito, vacío" aria-current="page">Carrito <span id="contador-carrito" class="badge-carrito" hidden>0</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="seccion-carrito" aria-labelledby="titulo-carrito">
+      <div class="titulo-seccion">
+        <h2 id="titulo-carrito" tabindex="-1">Productos seleccionados</h2>
+        <p>Podés cambiar las cantidades o quitar productos.</p>
+      </div>
+
+      <p id="aviso-almacenamiento" class="aviso-almacenamiento" hidden>
+        Tu navegador no permite guardar datos en este contexto: el carrito funciona, pero se perderá al cambiar de página o recargar.
+      </p>
+
+      <div id="carrito-vacio" class="estado-carrito" hidden>
+        <h3>Tu carrito está vacío</h3>
+        <p>Todavía no agregaste productos. Mirá el menú y elegí lo que más te guste.</p>
+        <a href="menu.html" class="btn-primario">Ver el menú</a>
+      </div>
+
+      <div id="pedido-confirmado" class="estado-carrito" hidden>
+        <p id="mensaje-pedido" tabindex="-1">Pedido registrado. Esta es una demostración; no se realizó ningún pago ni envío.</p>
+        <a href="menu.html" class="btn-primario">Volver al menú</a>
+      </div>
+
+      <div id="carrito-contenido" class="carrito-layout" hidden>
+        <!-- Las filas se generan con JavaScript (js/pagina-carrito.js) desde App.carrito -->
+        <ul id="carrito-lista" class="carrito-lista"></ul>
+
+        <aside class="carrito-resumen" aria-labelledby="titulo-resumen">
+          <h3 id="titulo-resumen">Resumen</h3>
+          <dl>
+            <dt>Cantidad</dt>
+            <dd id="carrito-cantidad">0 unidades</dd>
+            <dt class="total-etiqueta">Total</dt>
+            <dd id="carrito-total" class="total-valor">$0</dd>
+          </dl>
+          <button type="button" id="btn-finalizar" class="btn-primario">Confirmar pedido</button>
+          <button type="button" id="btn-vaciar" class="btn-contorno">Vaciar carrito</button>
+          <p class="nota-demo">Demostración: confirmar el pedido no realiza ningún pago ni envío.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-principal">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <h3>Grano & Aroma</h3>
+        <p>Pasión por el café de especialidad, directo de la finca a tu taza.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Navegación de pie de página">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Horarios & Ubicación</h4>
+        <p>Lun a Sáb: 08:00 - 20:00 hs</p>
+        <p>Envíos a todo el país</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 - Grano & Aroma | Proyecto Talento Tech E-Commerce</p>
+    </div>
+  </footer>
+
+  <!--
+    Scripts clásicos con defer: se descargan en paralelo pero se EJECUTAN en este orden,
+    después de leer todo el HTML. Cada uno solo puede usar lo que está cargado arriba.
+      1. productos.js           -> datos del catálogo (App.productos)
+      2. componentes.js         -> arma elementos del DOM (App.componentes)
+      3. ui.js                  -> avisos breves (App.ui)
+      4. storage.js             -> localStorage seguro (App.storage)
+      5. carrito.js             -> lógica del carrito (App.carrito)
+      6. main.js                -> menú, contador del carrito y botones "Agregar"
+      7. pagina-carrito.js      -> dibuja esta página
+  -->
+  <script defer src="js/productos.js"></script>
+  <script defer src="js/componentes.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/carrito.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pagina-carrito.js"></script>
+</body>
+</html>

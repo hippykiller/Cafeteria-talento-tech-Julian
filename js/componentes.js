@@ -1,24 +1,3 @@
-/**
- * js/componentes.js
- * ---------------------------------------------------------------------------
- * RESPONSABILIDAD: convertir DATOS (objetos de productos y reseñas) en
- * ELEMENTOS DEL DOM (tarjetas). Es la capa de "presentación" reutilizable:
- * la página de inicio y, más adelante, el menú, usan las MISMAS tarjetas.
- *
- * CÓMO SE CONECTA: se publica en `window.App.componentes`.
- *   App.componentes.crearTarjetaProducto(producto)  -> <article> listo para insertar
- *   App.componentes.crearTarjetaResena(resena)      -> <article> listo para insertar
- *   App.componentes.renderizarLista(contenedor, items, funcionCreadora)
- *
- * DEPENDENCIAS: usa App.productos.formatearPrecio(), pero solo cuando se
- * ejecuta una función (no al cargar el archivo).
- * ORDEN DE CARGA: después de productos.js, antes de main.js y pagina-*.js.
- *
- * DECISIÓN DE SEGURIDAD: todo el contenido se inserta con `textContent` y
- * `createElement`, NUNCA con `innerHTML`. Así, aunque un dato contuviera
- * etiquetas HTML, se mostraría como texto y no se ejecutaría (previene XSS).
- * ---------------------------------------------------------------------------
- */
 window.App = window.App || {};
 
 (function () {
@@ -26,20 +5,13 @@ window.App = window.App || {};
 
   const ESTRELLAS_MAXIMAS = 5;
 
-  // Reservan espacio para la imagen y evitan "saltos" de diseño al cargar.
-  // El tamaño real con el que se ve lo define el CSS (.card-imagen-wrapper img).
   const ANCHO_IMAGEN = 300;
   const ALTO_IMAGEN = 200;
 
-  // Etiquetas con aspecto especial. El CSS ya define `.badge-tag.ceremonial`.
-  // Las demás etiquetas usan el estilo base de `.badge-tag`.
   const VARIANTES_ETIQUETA = Object.freeze({
     Ceremonial: 'ceremonial',
   });
 
-  // Imagen de reemplazo (taza de café en SVG) que se muestra si el archivo de la
-  // foto no existe. Va "embebida" como data URI: no depende de ningún archivo ni
-  // de internet, así que también funciona al abrir el sitio con file://.
   const SVG_RESPALDO =
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
     '<rect width="400" height="300" fill="#E8DCC8"/>' +
@@ -51,20 +23,13 @@ window.App = window.App || {};
     '</g></svg>';
   const IMAGEN_DE_RESPALDO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG_RESPALDO);
 
-  /**
-   * Crea un elemento HTML de forma segura y compacta.
-   * @param {string} tag Nombre de la etiqueta ("div", "p"...).
-   * @param {{clase?: string, texto?: string, atributos?: Object}} [opciones]
-   * @param {Array<Node|string>} [hijos] Elementos (o textos) que van adentro.
-   * @returns {HTMLElement}
-   */
   function crearElemento(tag, { clase = '', texto = '', atributos = {} } = {}, hijos = []) {
     const elemento = document.createElement(tag);
     if (clase) {
       elemento.className = clase;
     }
     if (texto) {
-      elemento.textContent = texto; // textContent: el texto NUNCA se interpreta como HTML
+      elemento.textContent = texto;
     }
     Object.entries(atributos).forEach(([nombre, valor]) => {
       elemento.setAttribute(nombre, valor);
@@ -73,13 +38,8 @@ window.App = window.App || {};
     return elemento;
   }
 
-  /**
-   * Crea el <img> del producto. Si la foto no carga, usa la imagen de respaldo.
-   */
   function crearImagenProducto(producto) {
     const imagen = document.createElement('img');
-    // El listener se registra ANTES de asignar `src`; `once` evita un bucle
-    // infinito si la imagen de respaldo también fallara.
     imagen.addEventListener(
       'error',
       () => {
@@ -95,10 +55,6 @@ window.App = window.App || {};
     return imagen;
   }
 
-  /**
-   * Crea las estrellas de una reseña: 4 -> "★★★★☆", con una descripción
-   * accesible ("Calificación de 4 estrellas") para lectores de pantalla.
-   */
   function crearEstrellas(cantidad) {
     const valida = Number.isFinite(cantidad) ? Math.round(cantidad) : 0;
     const llenas = Math.max(0, Math.min(ESTRELLAS_MAXIMAS, valida));
@@ -111,12 +67,6 @@ window.App = window.App || {};
     });
   }
 
-  /**
-   * Crea la tarjeta de un producto. La estructura y las clases son las mismas
-   * que tenía el HTML escrito a mano, así que el CSS existente se aplica igual.
-   * @param {object} producto Un elemento de App.productos.lista.
-   * @returns {HTMLElement}
-   */
   function crearTarjetaProducto(producto) {
     const envoltorioImagen = crearElemento('div', { clase: 'card-imagen-wrapper' }, [
       crearImagenProducto(producto),
@@ -137,9 +87,7 @@ window.App = window.App || {};
       texto: 'Agregar al carrito',
       atributos: {
         type: 'button',
-        // El nombre accesible CONTIENE el texto visible y agrega de qué producto se trata.
         'aria-label': `Agregar al carrito: ${producto.nombre}`,
-        // Gancho para la etapa del carrito: un solo listener lo detectará por este atributo.
         'data-accion': 'agregar',
       },
     });
@@ -164,11 +112,6 @@ window.App = window.App || {};
     }, [envoltorioImagen, contenido]);
   }
 
-  /**
-   * Crea la tarjeta de una reseña de cliente.
-   * @param {object} resena Un elemento de App.resenas.lista.
-   * @returns {HTMLElement}
-   */
   function crearTarjetaResena(resena) {
     const autor = crearElemento('footer', {}, [
       `— ${resena.nombre} `,
@@ -182,14 +125,62 @@ window.App = window.App || {};
     ]);
   }
 
-  /**
-   * Dibuja una lista de elementos dentro de un contenedor, reemplazando lo que
-   * hubiera. Arma todo en un DocumentFragment (un "contenedor invisible") y lo
-   * inserta de una sola vez: es más eficiente que insertar de a uno.
-   * @param {HTMLElement} contenedor Dónde dibujar.
-   * @param {Array} items Los datos.
-   * @param {function(object): HTMLElement} funcionCreadora Convierte un dato en un elemento.
-   */
+  function crearFilaCarrito({ producto, cantidad, subtotal }) {
+    const { formatearPrecio } = App.productos;
+
+    const botonDisminuir = crearElemento('button', {
+      texto: '−',
+      atributos: {
+        type: 'button',
+        'data-accion': 'disminuir',
+        'aria-label': `Disminuir cantidad de ${producto.nombre}`,
+      },
+    });
+    botonDisminuir.disabled = cantidad <= 1;
+
+    const botonAumentar = crearElemento('button', {
+      texto: '+',
+      atributos: {
+        type: 'button',
+        'data-accion': 'aumentar',
+        'aria-label': `Aumentar cantidad de ${producto.nombre}`,
+      },
+    });
+    botonAumentar.disabled = cantidad >= App.carrito.CANTIDAD_MAXIMA;
+
+    const control = crearElemento(
+      'div',
+      { clase: 'cantidad-control', atributos: { role: 'group', 'aria-label': `Cantidad de ${producto.nombre}` } },
+      [botonDisminuir, crearElemento('span', { clase: 'cantidad-valor', texto: String(cantidad) }), botonAumentar]
+    );
+
+    const acciones = crearElemento('div', { clase: 'carrito-item-acciones' }, [
+      control,
+      crearElemento('p', { clase: 'carrito-item-subtotal' }, [
+        crearElemento('span', { clase: 'solo-lectores', texto: 'Subtotal: ' }),
+        formatearPrecio(subtotal),
+      ]),
+      crearElemento('button', {
+        clase: 'btn-quitar',
+        texto: 'Quitar',
+        atributos: {
+          type: 'button',
+          'data-accion': 'quitar',
+          'aria-label': `Quitar ${producto.nombre} del carrito`,
+        },
+      }),
+    ]);
+
+    return crearElemento('li', { clase: 'carrito-item', atributos: { 'data-id': String(producto.id) } }, [
+      crearElemento('div', { clase: 'carrito-item-imagen' }, [crearImagenProducto(producto)]),
+      crearElemento('div', { clase: 'carrito-item-info' }, [
+        crearElemento('h3', { texto: producto.nombre }),
+        crearElemento('p', { clase: 'carrito-item-precio', texto: `${formatearPrecio(producto.precio)} c/u` }),
+      ]),
+      acciones,
+    ]);
+  }
+
   function renderizarLista(contenedor, items, funcionCreadora) {
     const fragmento = document.createDocumentFragment();
     items.forEach((item) => fragmento.append(funcionCreadora(item)));
@@ -199,6 +190,7 @@ window.App = window.App || {};
   window.App.componentes = Object.freeze({
     crearTarjetaProducto,
     crearTarjetaResena,
+    crearFilaCarrito,
     renderizarLista,
   });
 })();

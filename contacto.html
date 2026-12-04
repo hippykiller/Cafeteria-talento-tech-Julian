@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactá a Grano & Aroma por consultas generales, compras mayoristas o eventos. Formulario de demostración.">
+  <title>Contacto | Grano & Aroma</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/estilos.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="header-pagina">
+    <h1>Contacto & Pedidos Especiales</h1>
+    <p>Escribinos y te asesoramos</p>
+  </header>
+
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">G&A</a>
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+        ☰
+      </button>
+      <ul id="menu-principal" class="menu-list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="index.html#experiencia">Experiencia</a></li>
+        <li><a href="index.html#resenas">Reseñas</a></li>
+        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        <li><a href="carrito.html" id="enlace-carrito" aria-label="Carrito, vacío">Carrito <span id="contador-carrito" class="badge-carrito" hidden>0</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="seccion-contacto" aria-labelledby="titulo-contacto">
+      <div class="titulo-seccion">
+        <h2 id="titulo-contacto">Dejanos tu consulta</h2>
+        <p>¿Tenés una cafetería o querés un evento privado? Escribinos y te asesoramos.</p>
+      </div>
+
+      <form id="form-contacto" class="form-contacto" novalidate>
+        <p class="nota-demo">Formulario de demostración: tu mensaje no se envía a ningún correo.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Ej: Juan Pérez" aria-describedby="error-nombre">
+            <span class="error-campo" id="error-nombre"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="error-email">
+            <span class="error-campo" id="error-email"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="asunto">Motivo de consulta</label>
+          <select id="asunto" name="asunto" class="form-select" required aria-describedby="error-asunto">
+            <option value="" selected disabled>Seleccioná un motivo</option>
+            <option value="consulta">Consulta general</option>
+            <option value="mayorista">Compra mayorista / Granos</option>
+            <option value="eventos">Eventos / Catering</option>
+          </select>
+          <span class="error-campo" id="error-asunto"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Tu mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required maxlength="500" placeholder="Escribí tu consulta o detalle del pedido acá..." aria-describedby="error-mensaje"></textarea>
+          <span class="error-campo" id="error-mensaje"></span>
+        </div>
+
+        <p id="estado-formulario" class="estado-formulario" role="status"></p>
+
+        <button type="submit" class="btn-primario btn-full">Enviar Mensaje</button>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer-principal">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <h3>Grano & Aroma</h3>
+        <p>Pasión por el café de especialidad, directo de la finca a tu taza.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Navegación de pie de página">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4>Horarios & Ubicación</h4>
+        <p>Lun a Sáb: 08:00 - 20:00 hs</p>
+        <p>Envíos a todo el país</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 - Grano & Aroma | Proyecto Talento Tech E-Commerce</p>
+    </div>
+  </footer>
+
+  <script defer src="js/productos.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/carrito.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/pagina-contacto.js"></script>
+</body>
+</html>

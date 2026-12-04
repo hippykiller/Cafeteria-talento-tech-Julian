@@ -1,38 +1,10 @@
-/**
- * js/productos.js
- * ---------------------------------------------------------------------------
- * RESPONSABILIDAD: ser la ÚNICA fuente de verdad del catálogo (productos y
- * categorías). Ninguna otra parte del sitio debe escribir precios o nombres a
- * mano: el HTML se generará a partir de estos datos (etapas siguientes).
- *
- * CÓMO SE CONECTA: este archivo cuelga su contenido de `window.App.productos`.
- * Otros scripts lo usan así:   App.productos.lista
- *                              App.productos.formatearPrecio(4500)  // "$4.500"
- *
- * ORDEN DE CARGA: no depende de ningún otro script.
- *
- * NOTA SOBRE IMÁGENES: las rutas son relativas a la PÁGINA HTML que las muestra
- * (no a este archivo). Como todas las páginas están en la raíz del proyecto,
- * "static/images/productos/..." funciona en todas.
- * ---------------------------------------------------------------------------
- */
-
-// Namespace único del proyecto. Si ya existe (porque cargó otro script antes),
-// lo reutiliza; si no, lo crea. Esta línea va al comienzo de cada archivo JS.
 window.App = window.App || {};
 
-// La función se ejecuta apenas se carga el archivo (IIFE). Todo lo que se declara
-// adentro queda PRIVADO: solo se expone lo que asignemos a `App.productos`.
 (function () {
-  'use strict'; // modo estricto: convierte errores silenciosos en errores visibles
+  'use strict';
 
   const RUTA_IMAGENES = 'static/images/productos/';
 
-  /**
-   * Congela una lista y sus elementos para que nadie los modifique por error
-   * (por ejemplo, un bug del carrito que cambie un precio). En modo estricto,
-   * intentar modificarlos lanza un error claro en la consola.
-   */
   function congelarLista(lista) {
     lista.forEach((elemento) => Object.freeze(elemento));
     return Object.freeze(lista);
@@ -44,18 +16,13 @@ window.App = window.App || {};
     { id: 'pasteleria', nombre: 'Pastelería' },
   ]);
 
-  /*
-   * Cada producto tiene EXACTAMENTE estas propiedades:
-   *   id          number   identificador único (no se reutiliza)
-   *   nombre      string
-   *   categoria   string   debe coincidir con un `id` de CATEGORIAS
-   *   descripcion string   máx. 120 caracteres
-   *   precio      number   pesos argentinos, entero, sin separadores
-   *   imagen      string   ruta relativa SIN barra inicial
-   *   alt         string   texto alternativo (ajustalo a la foto real que elijas)
-   *   etiqueta    string | null   cartelito sobre la imagen ("Top Ventas"...)
-   *   destacado   boolean  true => aparece en la portada
-   */
+  const ORDENES = congelarLista([
+    { id: 'original', nombre: 'Predeterminado' },
+    { id: 'precio-asc', nombre: 'Precio: menor a mayor' },
+    { id: 'precio-desc', nombre: 'Precio: mayor a menor' },
+    { id: 'nombre', nombre: 'Nombre: A-Z' },
+  ]);
+
   const PRODUCTOS = congelarLista([
     {
       id: 1,
@@ -158,21 +125,11 @@ window.App = window.App || {};
     },
   ]);
 
-  // Formateador de números con separador de miles argentino (4.500).
-  // `useGrouping: 'always'` fuerza el separador también en números de 4 dígitos,
-  // porque algunos motores del navegador lo omiten en ciertos idiomas.
   const formateadorNumero = new Intl.NumberFormat('es-AR', {
     maximumFractionDigits: 0,
     useGrouping: 'always',
   });
 
-  /**
-   * Convierte un número en un precio legible: 4500 -> "$4.500".
-   * Se arma el "$" a mano porque `style: 'currency'` agregaría un espacio
-   * ("$ 4.500") y el diseño actual del sitio usa "$4.500".
-   * @param {number} valor Precio en pesos.
-   * @returns {string} Precio formateado, o "—" si el valor no es un número válido.
-   */
   function formatearPrecio(valor) {
     if (typeof valor !== 'number' || !Number.isFinite(valor)) {
       return '—';
@@ -180,12 +137,6 @@ window.App = window.App || {};
     return '$' + formateadorNumero.format(valor);
   }
 
-  /**
-   * Busca un producto por id. Acepta number o string, porque los ids que se
-   * leen del HTML (data-id) o de localStorage suelen llegar como texto.
-   * @param {number|string} id
-   * @returns {object|undefined} El producto, o undefined si no existe.
-   */
   function obtenerPorId(id) {
     if (typeof id !== 'number' && typeof id !== 'string') {
       return undefined;
@@ -194,29 +145,47 @@ window.App = window.App || {};
     return PRODUCTOS.find((producto) => producto.id === idNumerico);
   }
 
-  /**
-   * @returns {object[]} Los productos marcados como `destacado` (portada).
-   */
   function obtenerDestacados() {
     return PRODUCTOS.filter((producto) => producto.destacado);
   }
 
-  /**
-   * @param {string} idCategoria Por ejemplo "cafes".
-   * @returns {string} Nombre legible ("Cafés"), o "" si la categoría no existe.
-   */
   function obtenerNombreCategoria(idCategoria) {
     const categoria = CATEGORIAS.find((cat) => cat.id === idCategoria);
     return categoria ? categoria.nombre : '';
   }
 
-  // Lo único que se publica hacia afuera. Se congela para que nadie lo pise.
+  function normalizarTexto(texto) {
+    return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function filtrar({ texto = '', categoria = 'todas', orden = 'original' } = {}) {
+    const palabras = normalizarTexto(texto).split(/\s+/).filter(Boolean);
+
+    const resultado = PRODUCTOS.filter((producto) => {
+      const coincideCategoria = categoria === 'todas' || producto.categoria === categoria;
+      const nombre = normalizarTexto(producto.nombre);
+      const coincideTexto = palabras.every((palabra) => nombre.includes(palabra));
+      return coincideCategoria && coincideTexto;
+    });
+
+    if (orden === 'precio-asc') {
+      resultado.sort((a, b) => a.precio - b.precio);
+    } else if (orden === 'precio-desc') {
+      resultado.sort((a, b) => b.precio - a.precio);
+    } else if (orden === 'nombre') {
+      resultado.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' }));
+    }
+    return resultado;
+  }
+
   window.App.productos = Object.freeze({
     categorias: CATEGORIAS,
+    ordenes: ORDENES,
     lista: PRODUCTOS,
     formatearPrecio,
     obtenerPorId,
     obtenerDestacados,
     obtenerNombreCategoria,
+    filtrar,
   });
 })();

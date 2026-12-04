@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Grano & Aroma - Cafetería de especialidad y granos seleccionados. Venta online y local.">
   <title>Grano & Aroma | Cafetería de Especialidad & E-Commerce</title>
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="static/estilos.css">
 </head>
 <body>
@@ -26,15 +26,16 @@
   <nav class="nav-principal" aria-label="Navegación principal">
     <div class="nav-container">
       <a href="#inicio" class="brand-logo">G&A</a>
-      <button class="btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+      <button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
         ☰
       </button>
       <ul id="menu-principal" class="menu-list">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#productos">Nuestros Cafés</a></li>
+        <li><a href="#inicio" aria-current="page">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
         <li><a href="#experiencia">Experiencia</a></li>
         <li><a href="#resenas">Reseñas</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li><a href="carrito.html" id="enlace-carrito" aria-label="Carrito, vacío">Carrito <span id="contador-carrito" class="badge-carrito" hidden>0</span></a></li>
       </ul>
     </div>
   </nav>
@@ -45,7 +46,7 @@
       <div class="hero-content">
         <h2>Bienvenido a tu momento de especialidad</h2>
         <p>Seleccionamos cuidadosamente los mejores granos de origen único del mundo. Tostados localmente para garantizar la máxima frescura en tu taza.</p>
-        <a href="#productos" class="btn-secundario">Explorar Catálogo</a>
+        <a href="menu.html" class="btn-secundario">Explorar Catálogo</a>
       </div>
     </section>
 
@@ -55,7 +56,6 @@
         <p>Listos para disfrutar en nuestro local o recibir en tu hogar.</p>
       </div>
 
-      <!-- Las tarjetas se generan con JavaScript (js/pagina-inicio.js) desde App.productos -->
       <div id="productos-destacados" class="productos-flex"></div>
     </section>
 
@@ -75,7 +75,6 @@
         <p>Comentarios reales de amantes del café que confían en nosotros.</p>
       </div>
 
-      <!-- Las reseñas se generan con JavaScript (js/pagina-inicio.js) desde App.resenas -->
       <div id="resenas-contenedor" class="resenas-grid"></div>
     </section>
 
@@ -85,35 +84,7 @@
         <p>¿Tenés una cafetería o querés un evento privado? Escribinos y te asesoramos.</p>
       </div>
 
-      <form action="https://formspree.io/f/tu-form-id" method="POST" class="form-contacto">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="nombre">Nombre completo</label>
-            <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
-          </div>
-
-          <div class="form-group">
-            <label for="email">Correo electrónico</label>
-            <input type="email" id="email" name="email" required placeholder="nombre@ejemplo.com">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="asunto">Motivo de consulta</label>
-          <select id="asunto" name="asunto" class="form-select">
-            <option value="consulta">Consulta general</option>
-            <option value="mayorista">Compra mayorista / Granos</option>
-            <option value="eventos">Eventos / Catering</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="mensaje">Tu mensaje</label>
-          <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escribí tu consulta o detalle del pedido acá..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-primario btn-full">Enviar Mensaje</button>
-      </form>
+      <p class="accion-centrada"><a href="contacto.html" class="btn-primario">Ir al formulario de contacto</a></p>
     </section>
 
   </main>
@@ -129,7 +100,8 @@
         <h4>Navegación</h4>
         <ul>
           <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#productos">Productos</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="carrito.html">Carrito</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -147,18 +119,12 @@
     </div>
   </footer>
 
-  <!--
-    Scripts clásicos con defer: se descargan en paralelo pero se EJECUTAN en este orden,
-    después de leer todo el HTML. Cada uno solo puede usar lo que está cargado arriba.
-      1. productos.js     -> datos del catálogo      (App.productos)
-      2. resenas.js       -> datos de reseñas        (App.resenas)
-      3. componentes.js   -> arma tarjetas del DOM   (App.componentes)
-      4. main.js          -> comportamiento común (menú)
-      5. pagina-inicio.js -> dibuja esta página
-  -->
   <script defer src="js/productos.js"></script>
   <script defer src="js/resenas.js"></script>
   <script defer src="js/componentes.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/carrito.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/pagina-inicio.js"></script>
 </body>

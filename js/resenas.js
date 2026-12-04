@@ -1,23 +1,3 @@
-/**
- * js/resenas.js
- * ---------------------------------------------------------------------------
- * RESPONSABILIDAD: contener los datos de las reseñas de clientes.
- * Solo datos: convertir `estrellas` en "★★★☆☆" y armar el HTML es tarea del
- * código de render (etapas siguientes), no de este archivo.
- *
- * CÓMO SE CONECTA: se publica en `window.App.resenas`.
- *   App.resenas.lista  ->  arreglo de reseñas
- *
- * ORDEN DE CARGA: no depende de ningún otro script.
- *
- * Cada reseña tiene:
- *   id        number  identificador único
- *   nombre    string  "Martín S."
- *   rol       string  etiqueta bajo el nombre ("Cliente Frecuente")
- *   estrellas number  entero de 1 a 5
- *   texto     string  comentario SIN comillas (las agrega el render)
- * ---------------------------------------------------------------------------
- */
 window.App = window.App || {};
 
 (function () {

@@ -1,5 +1,5 @@
 :root {
-  /* Paleta A: verde bosque, salvia y terracota sobre beige */
+  /* Paleta A: verde */
   --color-primary: #2F4A3B;
   --color-secondary: #4F6B52;
   --color-secondary-soft: #7C9A7E;
@@ -79,8 +79,9 @@ p {
 
 /* Header */
 .header-principal {
+  /* MODIFICADO */
   background: linear-gradient(rgba(47, 74, 59, 0.80), rgba(47, 74, 59, 0.60)),
-              url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1200&q=80') center/cover no-repeat;
+              url('images/hero-cafe.webp') center / cover no-repeat var(--color-primary);
   color: var(--color-white);
   padding: 4rem 1.5rem;
   text-align: center;
@@ -158,7 +159,8 @@ p {
 }
 
 .menu-list.open {
-  max-height: 300px;
+  /* MODIFICADO */
+  max-height: 26rem;
   opacity: 1;
   visibility: visible;
   padding-top: 1rem;
@@ -530,7 +532,8 @@ section[id] {
 
 /* Media Queries */
 @media (min-width: 48em) {
-  .header-principal h1 {
+  .header-principal h1,
+  .header-pagina h1 {
     font-size: 3.5rem;
   }
 
@@ -562,5 +565,388 @@ section[id] {
 
   .form-row .form-group {
     flex: 1;
+    min-width: 0; /* FIX: sin esto, el campo de correo sobresalía de la tarjeta en escritorio */
+  }
+}
+
+
+/* ==========================================================================
+   MULTIPÁGINA: menú con filtros, carrito y contacto
+   Reglas mínimas. No hay animaciones ni transiciones nuevas.
+   ========================================================================== */
+
+/* El atributo `hidden` debe ganarle a cualquier regla con `display` (flex, grid...) */
+[hidden] {
+  display: none !important;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Cabecera compacta de las páginas internas (menú, carrito, contacto) */
+.header-pagina {
+  background: linear-gradient(rgba(47, 74, 59, 0.80), rgba(47, 74, 59, 0.60)),
+              url('images/hero-cafe.webp') center / cover no-repeat var(--color-primary);
+  color: var(--color-white);
+  padding: 4rem 1.5rem;
+  text-align: center;
+  border-bottom: 4px solid var(--color-accent);
+}
+
+.header-pagina h1 {
+  color: var(--color-cream);
+  font-size: 2.8rem;
+}
+
+.header-pagina p {
+  color: var(--color-cream);
+  font-size: 1.15rem;
+}
+
+/* Navegación: página actual y contador del carrito */
+.menu-list a[aria-current="page"] {
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.badge-carrito {
+  display: inline-block;
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  margin-left: 0.2rem;
+  border-radius: 999px;
+  background-color: var(--color-accent-dark);
+  color: var(--color-white);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+/* Botones: enlaces con aspecto de botón y botón con contorno */
+a.btn-primario,
+a.btn-contorno {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-contorno {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: 0.65rem 1.1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-contorno:hover {
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+}
+
+.accion-centrada {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Menú: buscador y filtros */
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: end;
+  background-color: var(--color-white);
+  padding: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.5rem;
+}
+
+.filtros .form-group {
+  min-width: 0;
+}
+
+.resultados-info {
+  color: var(--color-ink-soft);
+  margin-bottom: 1.5rem;
+}
+
+.mensaje-vacio,
+.estado-carrito {
+  text-align: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  padding: 2rem 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Carrito */
+.carrito-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.carrito-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0.75rem 1rem;
+  align-items: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.carrito-item-imagen {
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.carrito-item-imagen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrito-item-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.15rem;
+}
+
+.carrito-item-precio {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.9rem;
+}
+
+.carrito-item-acciones {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.cantidad-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cantidad-control button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cantidad-control button:hover:not(:disabled) {
+  background-color: var(--color-bg);
+}
+
+.cantidad-control button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.cantidad-valor {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrito-item-subtotal {
+  margin: 0;
+  min-width: 5.5rem;
+  text-align: right;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.btn-quitar {
+  background: none;
+  border: 0;
+  padding: 0.4rem 0.2rem;
+  color: var(--color-accent-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.carrito-resumen {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+}
+
+.carrito-resumen dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.25rem 0;
+}
+
+.carrito-resumen dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.carrito-resumen .total-etiqueta,
+.carrito-resumen .total-valor {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.carrito-resumen .btn-primario,
+.carrito-resumen .btn-contorno {
+  display: block;
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.nota-demo {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  margin: 1rem 0 0 0;
+}
+
+.aviso-almacenamiento {
+  max-width: 800px;
+  margin: 0 auto 1.5rem auto;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--color-accent-dark);
+  background-color: var(--color-cream);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* Avisos breves (js/ui.js) */
+.avisos {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+
+.aviso {
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  background-color: var(--color-primary);
+  color: var(--color-cream);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  font-size: 0.95rem;
+}
+
+/* Formulario de contacto: errores y estado (js/pagina-contacto.js) */
+.error-campo {
+  color: #b3261e;
+  font-size: 0.85rem;
+}
+
+.error-campo:empty {
+  display: none;
+}
+
+.form-group [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.estado-formulario {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.estado-formulario:empty {
+  display: none;
+}
+
+.estado-exito {
+  background-color: #e8f1ea;
+  color: var(--color-primary);
+  border-left: 4px solid var(--color-secondary);
+}
+
+.estado-error {
+  background-color: #fbeae8;
+  color: #8c1d18;
+  border-left: 4px solid #b3261e;
+}
+
+@media (min-width: 48em) {
+  .filtros {
+    grid-template-columns: 2fr 1fr 1fr auto;
+  }
+
+  .carrito-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  }
+
+  .carrito-item {
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+  }
+
+  .carrito-item-acciones {
+    grid-column: auto;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+
+  .carrito-resumen {
+    position: sticky;
+    top: calc(var(--offset-ancla) + 1rem);
   }
 }
